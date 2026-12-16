@@ -1412,6 +1412,10 @@ class MainWindow(QMainWindow):
             inject_blank_slide(False)
                 
         prs.save(Path(cfg.desktop,'hymn-words.pptx'))
+        # Roger is finding that the presentation is not written (Win 11) Could this be unflushed file buffer in Windows lazy write?
+        # Try forcing the issue of having a completely written file. This is a bit messy.
+        prs_dummy = Presentation(Path(cfg.desktop,'hymn-words.pptx')) 
+        # Well - it does not complain on Linux. 
         
         time.sleep(0.3)
         # self.buttonMake.setText("Make presentation")
